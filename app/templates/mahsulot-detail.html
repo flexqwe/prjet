@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TezShop — iPhone 15 Pro Max</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body> <div class="container navbar">
+        <!-- Логотип -->
+        <a href="{% url 'index' %}" class="logo">
+        <span class="logo-icon">
+
+        </span>
+            <span class="logo-text">Tez<span class="logo-dot">Shop</span></span>
+        </a>
+
+        <!-- Навигационные ссылки (имена взяты из вашего urls.py) -->
+        <ul class="nav-links" id="nav-links">
+            <li><a href="{% url 'index' %}">Bosh sahifa</a></li>
+            <li><a href="{% url 'mahsulotlar' %}">Mahsulotlar</a></li>
+            <li><a href="{% url 'blog' %}">Blog</a></li>
+            <li><a href="{% url 'biz_haqimizda' %}">Biz haqimizda</a></li>
+            <li><a href="{% url 'aloqa' %}">Aloqa</a></li>
+        </ul>
+
+        <div class="nav-icons">
+            <!-- Темы и поиск -->
+            <a href="#" id="theme-toggle" title="Tungi rejim"><i class="fa-solid fa-moon"></i></a>
+            <a href="{% url 'mahsulotlar' %}"><i class="fa-solid fa-search"></i></a>
+
+            <!-- Проверка авторизации: если вошел - кнопка Logout, если нет - Login -->
+            {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}" title="Chiqish"><i class="fa-solid fa-right-from-bracket"></i></a>
+            {% else %}
+                <a href="{% url 'login' %}" title="Shaxsiy kabinet"><i class="fa-regular fa-user"></i></a>
+            {% endif %}
+
+            <!-- Корзина -->
+            <a href="{% url 'savatcha' %}" style="position: relative;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-badge-count">2</span>
+            </a>
+
+            <!-- Мобильное меню -->
+            <div class="mobile-toggle" id="mobile-menu-btn"><i class="fa-solid fa-bars-staggered"></i></div>
+        </div>
+    </div>
+</header>
+<main class="page-section">
+    <div class="container">
+        <div class="breadcrumb"><a href="index.html">Bosh sahifa</a><span>/</span><a href="mahsulotlar.html">Mahsulotlar</a><span>/</span><span>iPhone 15 Pro Max</span></div>
+        <section class="product-detail-layout product-detail-updated">
+            <div class="card-surface detail-gallery detail-gallery-balanced">
+                <div class="detail-gallery-main">
+                    <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1000&q=80" alt="iPhone 15 Pro Max">
+                </div>
+                <div class="detail-gallery-extras">
+                    <div class="detail-mini-stats">
+                        <div class="mini-stat-card"><span class="mini-stat-label">Xotira</span><strong>256 GB</strong></div>
+                        <div class="mini-stat-card"><span class="mini-stat-label">Rang</span><strong>Natural Titanium</strong></div>
+                    </div>
+                    <div class="detail-benefits detail-benefits-left">
+                        <div class="benefit-card"><div class="benefit-icon"><i class="fa-solid fa-truck-fast"></i></div><div><strong>Tez yetkazib berish</strong></div></div>
+                        <div class="benefit-card"><div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div><div><strong>Rasmiy kafolat</strong></div></div>
+                        <div class="benefit-card"><div class="benefit-icon"><i class="fa-solid fa-arrow-rotate-left"></i></div><div><strong>14 kun qaytarish</strong></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-surface detail-info detail-info-enhanced">
+                <div class="detail-top-row">
+                    <div class="detail-chip-wrap"><span class="detail-chip top">TOP</span><span class="detail-chip sale">CHEGIRMA</span></div>
+                    <div class="detail-rating compact"><div class="rating-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div><span class="rating-count">4.8 (124 ta sharh)</span></div>
+                </div>
+                <h1>Apple iPhone 15 Pro Max 256GB Natural Titanium</h1>
+                <p class="detail-short-desc">Kuchli A17 Pro chip, premium titanium korpus, Pro kameralar va uzoq ishlaydigan batareya.</p>
+                <div class="detail-price-panel">
+                    <span class="old-price">15 499 000 so'm</span>
+                    <div class="detail-price-line"><div class="price">14 799 000 so'm</div><span class="discount-pill">-5%</span></div>
+                </div>
+                <div class="detail-attribute-grid">
+                    <div class="detail-attribute-card"><span class="attribute-label">XOTIRA</span><strong>256 GB</strong></div>
+                    <div class="detail-attribute-card"><span class="attribute-label">RANG</span><strong>Natural Titanium</strong></div>
+                </div>
+                <div class="detail-actions enhanced">
+                    <div class="qty-box">
+                        <button type="button" aria-label="Kamaytirish">−</button>
+                        <input type="text" value="1" aria-label="Miqdor" readonly>
+                        <button type="button" aria-label="Ko'paytirish">+</button>
+                    </div>
+                    <a href="savatcha.html" class="btn detail-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatchaga qo'shish</a>
+                </div>
+                <a href="checkout.html" class="btn btn-outline detail-buy-now"><i class="fa-regular fa-credit-card"></i> Hozirroq buyurtma berish</a>
+            </div>
+        </section>
+        <section class="detail-bottom-grid">
+            <article class="card-surface detail-description">
+                <h3>Tavsif</h3>
+                <p>iPhone 15 Pro Max modelida kuchli protsessor, yuqori sifatli ekran va professional darajadagi suratga olish imkoniyatlari jamlangan. Premium foydalanuvchilar uchun eng yaxshi tanlov.</p>
+                <p>A17 Pro chip va titanium korpus bu telefonni bozordagi eng kuchli qurilmalardan biriga aylantiradi.</p>
+                <ul class="detail-feature-list">
+                    <li><i class="fa-solid fa-check"></i> A17 Pro chip va yuqori unumdorlik</li>
+                    <li><i class="fa-solid fa-check"></i> Professional kamera va barqaror video</li>
+                    <li><i class="fa-solid fa-check"></i> Premium titanium korpus va zamonaviy dizayn</li>
+                </ul>
+            </article>
+            <aside class="card-surface related-products">
+                <h3>O'xshash mahsulotlar</h3>
+                <div class="product-grid">
+                    <div class="product-card"><div class="badge">Yangi</div><a href="mahsulot-detail.html" class="product-img"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=800&q=80" alt="Samsung Galaxy S24 Ultra"></a><div class="product-info"><div class="product-category">Smartfonlar</div><h3 class="product-title"><a href="mahsulot-detail.html">Samsung Galaxy S24 Ultra</a></h3><div class="product-rating"><div class="rating-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div></div><div class="product-price-row"><div class="price-box"><span class="price">11 799 000 so'm</span></div><a href="savatcha.html" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i></a></div></div></div>
+                    <div class="product-card"><div class="badge">Chegirma</div><a href="mahsulot-detail.html" class="product-img"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80" alt="Sony WH-1000XM5"></a><div class="product-info"><div class="product-category">Audio texnika</div><h3 class="product-title"><a href="mahsulot-detail.html">Sony WH-1000XM5</a></h3><div class="product-rating"><div class="rating-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div></div><div class="product-price-row"><div class="price-box"><span class="price">4 299 000 so'm</span></div><a href="savatcha.html" class="add-cart-btn"><i class="fa-solid fa-cart-plus"></i></a></div></div></div>
+                </div>
+            </aside>
+        </section>
+    </div>
+</main>
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="color:#fff;">
+                    <span class="logo-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 2L4.09 12.96 11 13l-2 9 8.91-10.96L11 11l2-9z"/></svg></span>
+                    <span style="color:#fff;">Tez<span style="color:var(--accent);">Shop</span></span>
+                </a>
+                <p style="margin-top:15px;">O'zbekistondagi eng tezkor va ishonchli maishiy texnika xarid qilish platformasi.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Kompaniya</h4>
+                <ul class="footer-links">
+                    <li><a href="biz-haqimizda.html">Biz haqimizda</a></li>
+                    <li><a href="mahsulotlar.html">Do'konlarimiz</a></li>
+                    <li><a href="blog.html">Blog va Yangiliklar</a></li>
+                    <li><a href="#">Bo'sh ish o'rinlari</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Mijozlarga</h4>
+                <ul class="footer-links">
+                    <li><a href="aloqa.html">Aloqa</a></li>
+                    <li><a href="#">Yetkazib berish shartlari</a></li>
+                    <li><a href="#">Muddatli to'lov</a></li>
+                    <li><a href="#">Kafolat va qaytarish</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Yangiliklarga obuna</h4>
+                <p>Yangi texnikalar va chegirmalar haqida xabardor bo'ling!</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Emailingiz" required>
+                    <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TezShop MChJ. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </div>
+</footer>
+<div id="toast-container" class="toast-container"></div>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

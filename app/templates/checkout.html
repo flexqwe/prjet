@@ -1,0 +1,170 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TezShop — Checkout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body><header>
+    <div class="container navbar">
+        <!-- Логотип -->
+        <a href="{% url 'index' %}" class="logo">
+        <span class="logo-icon">
+
+        </span>
+            <span class="logo-text">Tez<span class="logo-dot">Shop</span></span>
+        </a>
+
+        <!-- Навигационные ссылки (имена взяты из вашего urls.py) -->
+        <ul class="nav-links" id="nav-links">
+            <li><a href="{% url 'index' %}">Bosh sahifa</a></li>
+            <li><a href="{% url 'mahsulotlar' %}">Mahsulotlar</a></li>
+            <li><a href="{% url 'blog' %}">Blog</a></li>
+            <li><a href="{% url 'biz_haqimizda' %}">Biz haqimizda</a></li>
+            <li><a href="{% url 'aloqa' %}">Aloqa</a></li>
+        </ul>
+
+        <div class="nav-icons">
+            <!-- Темы и поиск -->
+            <a href="#" id="theme-toggle" title="Tungi rejim"><i class="fa-solid fa-moon"></i></a>
+            <a href="{% url 'mahsulotlar' %}"><i class="fa-solid fa-search"></i></a>
+
+            <!-- Проверка авторизации: если вошел - кнопка Logout, если нет - Login -->
+            {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}" title="Chiqish"><i class="fa-solid fa-right-from-bracket"></i></a>
+            {% else %}
+                <a href="{% url 'login' %}" title="Shaxsiy kabinet"><i class="fa-regular fa-user"></i></a>
+            {% endif %}
+
+            <!-- Корзина -->
+            <a href="{% url 'savatcha' %}" style="position: relative;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cart-badge-count">2</span>
+            </a>
+
+            <!-- Мобильное меню -->
+            <div class="mobile-toggle" id="mobile-menu-btn"><i class="fa-solid fa-bars-staggered"></i></div>
+        </div>
+    </div>
+</header>
+<main class="page-section">
+    <div class="container">
+        <div class="section-title"><h1>Buyurtma Rasmiylash</h1><p>Ma'lumotlaringizni kiriting</p><div class="line"></div></div>
+        <section class="checkout-layout">
+            <form class="checkout-form card-surface">
+                <div class="form-row single-column-row">
+                    <div class="form-group"><label>Telefon</label><input type="tel" placeholder="+998 90 123 45 67"></div>
+                </div>
+                <div class="form-group form-group-address"><label>Manzil</label><input type="text" placeholder="Toshkent shahri, Yunusobod tumani"></div>
+                <div class="payment-box">
+                    <h3>To'lov turi</h3>
+                    <label class="payment-option main-payment-option"><input type="radio" name="payment_type" value="cash" checked><span>Naqd pul</span></label>
+                    <label class="payment-option main-payment-option"><input type="radio" name="payment_type" value="card"><span>Karta</span></label>
+                    <label class="payment-option main-payment-option"><input type="radio" name="payment_type" value="online"><span>Online to'lov</span></label>
+                    <div class="online-payment-methods" id="online-payment-methods">
+                        <div class="online-payment-logos">
+                            <label class="provider-card"><input type="radio" name="online_provider" value="payme"><span class="provider-logo"><img src="../static/images/payme-logo-trimmed.png" alt="Payme"></span></label>
+                            <label class="provider-card"><input type="radio" name="online_provider" value="click"><span class="provider-logo"><img src="../static/images/click-logo-trimmed.png" alt="Click"></span></label>
+                            <label class="provider-card"><input type="radio" name="online_provider" value="paynet"><span class="provider-logo"><img src="../static/images/paynet-logo-trimmed.png" alt="Paynet"></span></label>
+                        </div>
+                        <p class="online-payment-note">Online to'lov xizmatidan birini tanlang.</p>
+                    </div>
+                </div>
+                <div class="form-group delivery-group">
+                    <label for="delivery-type">Yetkazib berish turi</label>
+                    <div class="delivery-select-wrap">
+                        <select id="delivery-type" name="delivery_type" class="delivery-select">
+                            <option value="0" selected>Bepul</option>
+                            <option value="25000">Standart — 25 000 so'm</option>
+                            <option value="50000">Tezkor — 50 000 so'm</option>
+                        </select>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary" style="width:100%;">Buyurtmani tasdiqlash</a>
+            </form>
+            <aside class="checkout-summary card-surface">
+                <h3>Buyurtma tarkibi</h3>
+                <div class="mini-related-list">
+                    <div class="mini-related-item"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=80" alt="iPhone"><div><h4>iPhone 15 Pro Max</h4><span>1 x 12 999 000 so'm</span></div></div>
+                    <div class="mini-related-item"><img src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8?auto=format&fit=crop&w=900&q=80" alt="MacBook"><div><h4>MacBook Air M3 13"</h4><span>1 x 15 499 000 so'm</span></div></div>
+                </div>
+                <div class="summary-row"><span>Mahsulotlar</span><strong id="products-total">28 498 000 so'm</strong></div>
+                <div class="summary-row"><span>Yetkazib berish</span><strong id="delivery-price">Bepul</strong></div>
+                <div class="summary-total"><span>Jami</span><strong id="grand-total">28 498 000 so'm</strong></div>
+            </aside>
+        </section>
+    </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+    const payInputs=document.querySelectorAll('input[name="payment_type"]');
+    const onlineMethods=document.getElementById('online-payment-methods');
+    const deliverySel=document.getElementById('delivery-type');
+    const deliveryPriceEl=document.getElementById('delivery-price');
+    const grandTotalEl=document.getElementById('grand-total');
+    const productsTotal=28498000;
+    function fmt(v){return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+" so'm";}
+    function toggle(){const v=document.querySelector('input[name="payment_type"]:checked');const on=v&&v.value==='online';onlineMethods.style.display=on?'block':'none';onlineMethods.classList.toggle('active',on);}
+    function updateDelivery(){const v=Number(deliverySel.value||0);deliveryPriceEl.textContent=v===0?'Bepul':fmt(v);grandTotalEl.textContent=fmt(productsTotal+v);}
+    payInputs.forEach(i=>i.addEventListener('change',toggle));
+    document.querySelectorAll('.main-payment-option').forEach(l=>l.addEventListener('click',function(){const r=l.querySelector('input[name="payment_type"]');if(r){r.checked=true;toggle();}}));
+    if(deliverySel)deliverySel.addEventListener('change',updateDelivery);
+    toggle();updateDelivery();
+});
+</script>
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="color:#fff;">
+                    <span class="logo-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 2L4.09 12.96 11 13l-2 9 8.91-10.96L11 11l2-9z"/></svg></span>
+                    <span style="color:#fff;">Tez<span style="color:var(--accent);">Shop</span></span>
+                </a>
+                <p style="margin-top:15px;">O'zbekistondagi eng tezkor va ishonchli maishiy texnika xarid qilish platformasi.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Kompaniya</h4>
+                <ul class="footer-links">
+                    <li><a href="biz-haqimizda.html">Biz haqimizda</a></li>
+                    <li><a href="mahsulotlar.html">Do'konlarimiz</a></li>
+                    <li><a href="blog.html">Blog va Yangiliklar</a></li>
+                    <li><a href="#">Bo'sh ish o'rinlari</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Mijozlarga</h4>
+                <ul class="footer-links">
+                    <li><a href="aloqa.html">Aloqa</a></li>
+                    <li><a href="#">Yetkazib berish shartlari</a></li>
+                    <li><a href="#">Muddatli to'lov</a></li>
+                    <li><a href="#">Kafolat va qaytarish</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Yangiliklarga obuna</h4>
+                <p>Yangi texnikalar va chegirmalar haqida xabardor bo'ling!</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Emailingiz" required>
+                    <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TezShop MChJ. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </div>
+</footer>
+<div id="toast-container" class="toast-container"></div>
+<script src="../static/js/app.js"></script>
+</body>
+</html>
